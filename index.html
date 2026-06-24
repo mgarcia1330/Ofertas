@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Comercial - Implantación MuleSoft | FERRER & Devoteam</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --red-poppy: #f8485e; 
+            --red-deep: #e23552; 
+            --dark-grey: #3c3c3a; 
+            --white: #ffffff;
+            --poppy-light: #fca2ae; 
+            --poppy-lighter: #fddade; 
+            --aqua: #d7ebe7; 
+            --beige: #efeadc; 
+            --light-grey: #efeeee;
+            --fire: #fcc354; 
+            --mint: #5ab891; 
+            --lagoon: #4a8cca; 
+            --candy: #ec86a3; 
+            --violet: #63238c;
+            --ink: #232228; 
+            --ink-2: #1b1a1f;
+            --r-card: 15px; 
+            --r-modal: 24px; 
+            --r-hero: 25px; 
+            --r-btn: 12px; 
+            --r-tag: 12px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base Resets & Global Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--dark-grey);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* Focus Outline styling */
+        *:focus-visible {
+            outline: 3px solid var(--red-poppy);
+            outline-offset: 2px;
+        }
+
+        /* Typography Refinement */
+        h1, h2, h3, h4 {
+            color: var(--dark-grey);
+            font-weight: 300;
+        }
+        h2 {
+            font-size: 2rem;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+        h2 strong, h1 strong {
+            font-weight: 700;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Layout Helpers */
+        .section {
+            padding: 100px 24px;
+            position: relative;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            width: 100%;
+        }
+        .bg-light-alt {
+            background-color: #fafafa;
+        }
+        .bg-dark-section {
+            background-color: var(--ink);
+            color: var(--white);
+        }
+        .bg-dark-section h2, .bg-dark-section h3, .bg-dark-section h4 {
+            color: var(--white);
+        }
+
+        /* Eyebrows */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--red-poppy);
+            margin-bottom: 1.25rem;
+        }
+        .eyebrow .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--red-poppy);
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .eyebrow .dot.pulsing {
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(248, 72, 94, 0.7); }
+            70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 10px rgba(248, 72, 94, 0); }
+            100% { transform: scale(0.9); opacity: 0; box-shadow: 0 0 0 0 rgba(248, 72, 94, 0); }
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: var(--r-btn);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 2px solid transparent;
+        }
+        .btn-primary {
+            background-color: var(--red-poppy);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background-color: var(--red-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(248, 72, 94, 0.2);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--white);
+        }
+        .btn-outline:hover {
+            border-color: var(--white);
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+        .btn-outline-dark {
+            background-color: transparent;
+            border-color: rgba(60, 60, 58, 0.3);
+            color: var(--dark-grey);
+        }
+        .btn-outline-dark:hover {
+            border-color: var(--dark-grey);
+            background-color: rgba(60, 60, 58, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Icons */
+        .icon-wrapper {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background-color: var(--aqua);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-grey);
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+        .icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* 1. Header & Navigation */
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            border-bottom: 1px solid transparent;
+        }
+        .header-nav.scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(60, 60, 58, 0.08);
+            height: 70px;
+        }
+        .header-nav.scrolled .nav-link {
+            color: var(--dark-grey);
+        }
+        .header-nav.scrolled .nav-link.active {
+            color: var(--red-poppy);
+        }
+        .header-nav.scrolled .logo-divider {
+            background-color: rgba(60, 60, 58, 0.2);
+        }
+        .header-nav.scrolled .client-name {
+            color: var(--dark-grey);
+        }
+        
+        .progress-bar-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 1001;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--red-poppy);
+            transition: width 0.1s ease-out;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 28px;
+            width: auto;
+            display: block;
+        }
+        .logo-divider {
+            width: 1px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.3);
+            transition: var(--transition-smooth);
+        }
+        .client-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 8px 0;
+        }
+        .nav-link:hover {
+            color: var(--white);
+        }
+        .header-nav.scrolled .nav-link:hover {
+            color: var(--red-poppy);
+        }
+        .nav-link.active {
+            color: var(--white);
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--red-poppy);
+        }
+        .nav-cta {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Burger Menu */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1002;
+            padding: 4px;
+        }
+        .burger span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--white);
+            transition: var(--transition-smooth);
+        }
+        .header-nav.scrolled .burger span {
+            background-color: var(--dark-grey);
+        }
+        .burger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .burger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* 2. Hero Section */
+        .hero-section {
+            background-color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            padding-bottom: 80px;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        /* Animated Gradient Background Blobs */
+        .hero-bg-blobs {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.15;
+            mix-blend-mode: screen;
+            animation: float-blob 20s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--red-poppy);
+            top: -10%;
+            right: -10%;
+            animation-duration: 25s;
+        }
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--violet);
+            bottom: -5%;
+            left: 10%;
+            animation-duration: 18s;
+        }
+        @keyframes float-blob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.15); }
+        }
+
+        /* Neon focus trail effect SVG */
+        .neon-trail-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .neon-path {
+            stroke: url(#neon-gradient);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw-dash 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            opacity: 0.35;
+        }
+        @keyframes draw-dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+
+        .hero-content {
+            z-index: 5;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        
+        .hero-chips-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 5;
+            position: relative;
+        }
+        
+        /* Interactive Parallax Chips */
+        .parallax-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--r-card);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transform: perspective(1000px);
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+        .parallax-chip:hover {
+            border-color: rgba(248, 72, 94, 0.4);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .chip-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            min-width: 70px;
+        }
+        .chip-text h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .chip-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            z-index: 5;
+            transition: var(--transition-smooth);
+        }
+        .scroll-indicator:hover {
+            color: var(--white);
+        }
+        .scroll-mouse {
+            width: 20px;
+            height: 32px;
+            border: 2px solid currentColor;
+            border-radius: 10px;
+            position: relative;
+        }
+        .scroll-wheel {
+            width: 4px;
+            height: 8px;
+            background-color: currentColor;
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: mouse-scroll 1.6s infinite;
+        }
+        @keyframes mouse-scroll {
+            0% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, 10px); }
+        }
+
+        /* Word Animation for Hero Title */
+        .word-span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal-word 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes reveal-word {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3. Resumen Ejecutivo */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 3rem 0;
+        }
+        .stat-callout {
+            background-color: #fafafa;
+            border: 1px solid rgba(60, 60, 58, 0.05);
+            padding: 32px 24px;
+            border-radius: var(--r-card);
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+        .stat-callout:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.03);
+            border-color: rgba(60, 60, 58, 0.1);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark-grey);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(60, 60, 58, 0.6);
+        }
+
+        .cards-dual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 3rem;
+        }
+        .card-standard {
+            border: 1px solid rgba(60, 60, 58, 0.08);
+            padding: 40px;
+            border-radius: var(--r-card);
+            background: var(--white);
+            transition: var(--transition-smooth);
+        }
+        .card-standard:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            border-color: rgba(60, 60, 58, 0.15);
+        }
+        .card-standard h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .callout-highlight {
+            background-color: var(--beige);
+            border-left: 4px solid var(--red-poppy);
+            padding: 32px 40px;
+            border-radius: 0 var(--r-card) var(--r-card) 0;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* 4. Alcance del Proyecto */
+        .alcance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 3rem;
+        }
+        .card-alcance {
+            background-color: var(--white);
+            border: 1px solid rgba(60, 60, 58, 0.08);
+            border-radius: var(--r-card);
+            padding: 32px;
+            transition: var(--transition-smooth);
+        }
+        .card-alcance:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+            border-color: rgba(248, 72, 94, 0.2);
+        }
+        .card-alcance h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .card-alcance p {
+            font-size: 0.95rem;
+            color: rgba(60, 60, 58, 0.8);
+            margin-bottom: 1.5rem;
+        }
+        .card-alcance ul {
+            list-style: none;
+        }
+        .card-alcance li {
+            font-size: 0.85rem;
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 8px;
+            color: rgba(60, 60, 58, 0.7);
+        }
+        .card-alcance li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--red-poppy);
+            border-radius: 50%;
+        }
+
+        /* 5. Equipo de Trabajo */
+        .team-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            margin-top: 3rem;
+            align-items: center;
+        }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--r-card);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid rgba(60, 60, 58, 0.08);
+        }
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: var(--white);
+            font-size: 0.95rem;
+        }
+        .custom-table th {
+            background-color: var(--ink);
+            color: var(--white);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 18px 24px;
+        }
+        .custom-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(60, 60, 58, 0.06);
+            color: rgba(60, 60, 58, 0.9);
+        }
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        .custom-table tr:nth-child(even) td {
+            background-color: #fafafa;
+        }
+        .profile-name {
+            font-weight: 700;
+            color: var(--dark-grey);
+        }
+        .chart-container {
+            position: relative;
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--r-card);
+            border: 1px solid rgba(60, 60, 58, 0.08);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 320px;
+        }
+
+        /* 6. Gantt Interactivo */
+        .gantt-outer-container {
+            margin-top: 3rem;
+            background: var(--white);
+            border: 1px solid rgba(60, 60, 58, 0.08);
+            border-radius: var(--r-card);
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.01);
+        }
+        .gantt-scrollable {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .gantt-wrapper {
+            min-width: 800px;
+            position: relative;
+            padding-bottom: 16px;
+        }
+        .gantt-timeline-header {
+            display: grid;
+            grid-template-columns: 220px repeat(14, 1fr);
+            border-bottom: 2px solid var(--light-grey);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .gantt-timeline-header .month-label {
+            grid-column: span 4;
+            border-left: 1px solid rgba(60, 60, 58, 0.1);
+            padding: 4px 0;
+        }
+        .gantt-timeline-header .month-label:nth-child(2) {
+            grid-column: span 5;
+        }
+        .gantt-timeline-header .month-label:nth-child(3) {
+            grid-column: span 4;
+        }
+        .gantt-timeline-header .month-label:nth-child(4) {
+            grid-column: span 1;
+        }
+        .gantt-sub-header {
+            display: grid;
+            grid-template-columns: 220px repeat(14, 1fr);
+            font-size: 0.7rem;
+            color: rgba(60, 60, 58, 0.5);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .gantt-row {
+            display: grid;
+            grid-template-columns: 220px repeat(14, 1fr);
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(60, 60, 58, 0.05);
+        }
+        .gantt-row:last-of-type {
+            border-bottom: none;
+        }
+        .gantt-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--dark-grey);
+            padding-right: 16px;
+        }
+        .gantt-bar-cell {
+            grid-column: span 14;
+            display: grid;
+            grid-template-columns: repeat(14, 1fr);
+            position: relative;
+            height: 32px;
+        }
+        .gantt-bar {
+            height: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .gantt-bar:hover {
+            opacity: 1;
+            transform: scaleY(1.06);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .gantt-bar.active {
+            opacity: 1;
+            box-shadow: 0 0 0 2px var(--dark-grey), 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        /* Milestones Line */
+        .gantt-milestones-row {
+            display: grid;
+            grid-template-columns: 220px repeat(14, 1fr);
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(60, 60, 58, 0.15);
+            position: relative;
+        }
+        .milestone-node {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        .milestone-diamond {
+            width: 12px;
+            height: 12px;
+            background-color: var(--fire);
+            transform: rotate(45deg);
+            z-index: 2;
+            transition: var(--transition-smooth);
+            border: 2px solid var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .milestone-node:hover .milestone-diamond {
+            background-color: var(--red-poppy);
+            transform: rotate(45deg) scale(1.3);
+        }
+        .milestone-tooltip {
+            position: absolute;
+            top: 22px;
+            background-color: var(--ink);
+            color: var(--white);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(5px);
+            transition: var(--transition-smooth);
+        }
+        .milestone-node:hover .milestone-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Detail Panel */
+        .gantt-detail-panel {
+            margin-top: 24px;
+            background-color: #fafafa;
+            border: 1px solid rgba(60, 60, 58, 0.05);
+            border-radius: 10px;
+            padding: 24px;
+            min-height: 120px;
+            transition: var(--transition-smooth);
+        }
+        .gantt-detail-panel h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .gantt-detail-panel h4 .badge-date {
+            font-size: 0.75rem;
+            font-weight: 500;
+            background-color: var(--light-grey);
+            padding: 4px 10px;
+            border-radius: var(--r-tag);
+            color: var(--dark-grey);
+        }
+        .gantt-detail-panel p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            color: rgba(60, 60, 58, 0.8);
+        }
+
+        /* 7. Metodología de Descubrimiento (Discovery Sessions) */
+        .discovery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 3rem;
+        }
+        .discovery-card {
+            background-color: var(--white);
+            border: 1px solid rgba(60, 60, 58, 0.08);
+            border-radius: var(--r-card);
+            padding: 32px;
+            transition: var(--transition-smooth);
+        }
+        .discovery-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+            border-color: rgba(60, 60, 58, 0.15);
+        }
+        .discovery-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .discovery-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-grey);
+        }
+        .discovery-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .tag-duration {
+            background-color: rgba(74, 140, 202, 0.1);
+            color: var(--lagoon);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--r-tag);
+        }
+        .tag-ref {
+            background-color: var(--light-grey);
+            color: var(--dark-grey);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--r-tag);
+        }
+        .discovery-card p {
+            font-size: 0.9rem;
+            color: rgba(60, 60, 58, 0.8);
+            margin-bottom: 12px;
+        }
+        .discovery-attendees {
+            font-size: 0.8rem;
+            color: rgba(60, 60, 58, 0.5);
+            border-top: 1px dashed rgba(60, 60, 58, 0.1);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        /* 8. Modelo Comercial */
+        .comercial-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 32px;
+            margin-top: 3rem;
+            align-items: stretch;
+        }
+        .card-main-pricing {
+            background-color: var(--ink);
+            color: var(--white);
+            border-radius: var(--r-card);
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-main-pricing::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(248, 72, 94, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .price-huge {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            margin: 1.5rem 0;
+            letter-spacing: -2px;
+        }
+        .price-huge span {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0;
+        }
+        
+        .side-cards-pricing {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .card-sub-pricing {
+            background-color: var(--white);
+            border: 1px solid rgba(60, 60, 58, 0.08);
+            border-radius: var(--r-card);
+            padding: 28px;
+            transition: var(--transition-smooth);
+        }
+        .card-sub-pricing:hover {
+            border-color: rgba(60, 60, 58, 0.15);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+        }
+        .sub-price-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark-grey);
+        }
+        .sub-price-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-grey);
+            margin-bottom: 12px;
+        }
+        .sub-price-detail {
+            font-size: 0.85rem;
+            color: rgba(60, 60, 58, 0.6);
+        }
+
+        /* 9. Por Qué Nosotros */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 48px;
+            margin-top: 3rem;
+            align-items: center;
+        }
+        .why-stats-column {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .why-stat-item .huge-number {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .why-stat-item .stat-desc {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .why-cards-column {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .glass-reference-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--r-card);
+            padding: 32px;
+            transition: var(--transition-smooth);
+        }
+        .glass-reference-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .glass-card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+        .glass-card-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0;
+        }
+
+        /* 10. Footer Section */
+        .footer-section {
+            background-color: var(--ink-2);
+            color: var(--white);
+            padding: 80px 24px 40px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+        .footer-tagline {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--red-poppy);
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+        .footer-meta-info {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.8;
+        }
+        
+        .footer-contacts h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .contacts-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .technical-contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+        .technical-contact-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(248, 72, 94, 0.3);
+        }
+        .contact-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red-poppy);
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .contact-info-block h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 2px;
+        }
+        .contact-info-block .contact-role {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+        }
+        .contact-links-mono {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .contact-link-item {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+        }
+        .contact-link-item:hover {
+            color: var(--red-poppy);
+            text-shadow: 0 0 8px rgba(248, 72, 94, 0.5);
+        }
+        
+        .footer-legal-notice {
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Reveal animations utility */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-grid, .team-layout, .comercial-layout, .why-us-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .alcance-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.4rem !important; }
+            h2 { font-size: 1.6rem; }
+            .section { padding: 60px 16px; }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--ink);
+                flex-direction: column;
+                padding: 40px 24px;
+                gap: 24px;
+                transform: translateY(-150%);
+                transition: var(--transition-smooth);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                pointer-events: none;
+                z-index: 999;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+            .burger { display: flex; }
+            .header-nav.scrolled .nav-links {
+                background-color: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(16px);
+                top: 70px;
+            }
+            .nav-cta { display: none; }
+            .alcance-grid, .discovery-grid, .cards-dual, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .price-huge { font-size: 3.2rem; }
+        }
+
+        /* Accessibility: respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-delay: -1s !important;
+                animation-duration: 0s !important;
+                animation-iteration-count: 1 !important;
+                background-attachment: scroll !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0s !important;
+                transition-delay: 0s !important;
+            }
+            .blob, .word-span, .reveal-element {
+                animation: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="scrollProgress"></div>
+    </div>
+    <header class="header-nav" id="mainNavbar" role="banner">
+        <div class="nav-container">
+            <div class="logo-area">
+                <!-- Fallback standard text-logo built matching requirements if image fails, embedding real image base64 -->
+                <img class="logo-img" src="data:image/png;base64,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" alt="Devoteam Logo">
+                <div class="logo-divider" aria-hidden="true"></div>
+                <div class="client-name">FERRER</div>
+            </div>
+            
+            <nav class="nav-links" id="navLinks" role="navigation" aria-label="Navegación Principal">
+                <a href="#hero" class="nav-link active">Inicio</a>
+                <a href="#resumen" class="nav-link">Resumen</a>
+                <a href="#alcance" class="nav-link">Alcance</a>
+                <a href="#equipo" class="nav-link">Equipo</a>
+                <a href="#gantt" class="nav-link">Planificación</a>
+                <a href="#discovery" class="nav-link">Workshops</a>
+                <a href="#comercial" class="nav-link">Inversión</a>
+            </nav>
+            
+            <a href="#comercial" class="btn btn-primary nav-cta">Ver Propuesta</a>
+            
+            <button class="burger" id="burgerMenu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="hero" class="hero-section" aria-labelledby="heroTitle">
+        <div class="hero-bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        
+        <!-- Neon Trail Vector Graphic Accent -->
+        <svg class="neon-trail-svg" preserveAspectRatio="none" viewBox="0 0 1400 800" aria-hidden="true">
+            <defs>
+                <linearGradient id="neon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f8485e" />
+                    <stop offset="100%" stop-color="#63238c" />
+                </linearGradient>
+            </defs>
+            <path id="neonPath" class="neon-path" d="M -100,200 C 300,150 500,600 800,450 C 1100,300 1200,700 1500,550" />
+        </svg>
+
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="eyebrow">
+                        <span class="dot pulsing" aria-hidden="true"></span>
+                        Propuesta Tecnológica Cerrada
+                    </div>
+                    <h1 class="hero-title" id="heroTitle"></h1>
+                    <p class="hero-subtitle">
+                        Diseño y despliegue ágil sobre la plataforma Anypoint Platform utilizando arquitectura API-led para conectar de forma óptima e inmediata todos sus datos de negocio.
+                    </p>
+                    <div class="btn-group">
+                        <a href="#resumen" class="btn btn-primary">Iniciar Revisión</a>
+                        <a href="#gantt" class="btn btn-outline">Plan de Proyecto</a>
+                    </div>
+                </div>
+                
+                <div class="hero-chips-container" id="chipsContainer">
+                    <div class="parallax-chip" data-speed="1.5">
+                        <div class="chip-number" data-count="3">0</div>
+                        <div class="chip-text">
+                            <h4>Especialistas Dedicados</h4>
+                            <p>Arquitecto, Consultor Senior y Consultor integrados de forma coordinada.</p>
+                        </div>
+                    </div>
+                    <div class="parallax-chip" data-speed="-1.2">
+                        <div class="chip-number" data-count="14">0</div>
+                        <div class="chip-text">
+                            <h4>Semanas de Ejecución</h4>
+                            <p>Estructuradas rigurosamente entre Fase Consultiva e Implementación Activa.</p>
+                        </div>
+                    </div>
+                    <div class="parallax-chip" data-speed="0.8">
+                        <div class="chip-number" data-count="7">0</div>
+                        <div class="chip-text">
+                            <h4>Talleres de Inmersión</h4>
+                            <p>Sesiones de descubrimiento exhaustivas (Discovery Workshops).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#resumen" class="scroll-indicator" aria-label="Desplazarse hacia abajo">
+            <span>Explorar</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- 3. Resumen Ejecutivo -->
+    <section id="resumen" class="section" aria-labelledby="resumenTitle">
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Introducción</div>
+            <h2 id="resumenTitle">Aceleración digital mediante <strong>conectividad estructurada</strong></h2>
+            
+            <p style="max-width: 800px; font-size: 1.1rem; margin-bottom: 3rem; color: rgba(60,60,58,0.85);">
+                Devoteam acompaña a FERRER en el diseño, despliegue y puesta en marcha de un ecosistema moderno basado en MuleSoft Anypoint Platform. El enfoque metodológico garantiza la estabilidad operativa y sienta las bases de un modelo ágil reutilizable.
+            </p>
+
+            <div class="stats-grid">
+                <div class="reveal-element stat-callout">
+                    <div class="stat-number" data-count="1">0</div>
+                    <div class="stat-label">Caso de Uso Inicial</div>
+                </div>
+                <div class="reveal-element stat-callout">
+                    <div class="stat-number" data-count="3">0</div>
+                    <div class="stat-label">Perfiles Certificados</div>
+                </div>
+                <div class="reveal-element stat-callout">
+                    <div class="stat-number" data-count="55737" data-decimals="2">0</div>
+                    <div class="stat-label">Inversión Total (€)</div>
+                </div>
+                <div class="reveal-element stat-callout">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Modelo API-led</div>
+                </div>
+            </div>
+
+            <div class="cards-dual">
+                <div class="reveal-element card-standard">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3>Auditoría del Ecosistema As-Is</h3>
+                    <p>Realizamos un análisis técnico en profundidad de sus aplicaciones actuales para mapear dependencias complejas y reglas de negocio críticas, mitigando riesgos operativos antes de realizar cualquier cambio.</p>
+                </div>
+                <div class="reveal-element card-standard">
+                    <div class="icon-wrapper" style="color: var(--mint); background-color: rgba(90,184,145,0.15);">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </div>
+                    <h3>Diseño de Arquitectura To-Be</h3>
+                    <p>Definimos de manera precisa la infraestructura futura (Cloud o Híbrida) dentro de Anypoint Platform. Modelamos las capas de APIs garantizando un gobierno total y un escalado eficiente.</p>
+                </div>
+            </div>
+
+            <div class="reveal-element callout-highlight">
+                <strong>Compromiso Devoteam:</strong> Este documento constituye una oferta en firme basada en los requerimientos actuales de FERRER. Todos los servicios e hitos descritos están diseñados para asegurar un retorno inmediato de la inversión sin interrumpir los flujos operativos existentes.
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Alcance del Proyecto -->
+    <section id="alcance" class="section bg-light-alt" aria-labelledby="alcanceTitle">
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Estrategia de Entrega</div>
+            <h2 id="alcanceTitle">Definición clara y detallada del <strong>alcance técnico</strong></h2>
+            
+            <div class="alcance-grid">
+                <div class="reveal-element card-alcance">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                    <h3>Selección de Caso de Uso</h3>
+                    <p>Identificación precisa y priorización rigurosa de las capacidades críticas del negocio para transformarlas estructuralmente en activos reutilizables.</p>
+                    <ul>
+                        <li>Matriz de servicios prioritarios.</li>
+                        <li>Plan estratégico de ejecución.</li>
+                        <li>Alineación con metas del negocio.</li>
+                    </ul>
+                </div>
+
+                <div class="reveal-element card-alcance">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                    <h3>Análisis As-Is</h3>
+                    <p>Auditoría técnica exhaustiva sobre el ecosistema tecnológico actual de FERRER para documentar con exactitud el mapa de dependencias operativas.</p>
+                    <ul>
+                        <li>Mapeo completo de arquitectura.</li>
+                        <li>Detección de cuellos de botella.</li>
+                        <li>Identificación de puntos de mejora.</li>
+                    </ul>
+                </div>
+
+                <div class="reveal-element card-alcance">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                    <h3>Definición To-Be</h3>
+                    <p>Diseño conceptual y técnico de la arquitectura API-led dentro de Anypoint Platform, ajustada estrictamente a criterios de alta seguridad.</p>
+                    <ul>
+                        <li>Documento de Arquitectura (SAD).</li>
+                        <li>Despliegue de entornos base.</li>
+                        <li>Plan de escalabilidad estructurado.</li>
+                    </ul>
+                </div>
+
+                <div class="reveal-element card-alcance">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                    <h3>Implementación</h3>
+                    <p>Desarrollo activo y codificación de APIs de las capas definidas, parametrización de flujos de orquestación y despliegue seguro en entornos.</p>
+                    <ul>
+                        <li>Servicios operativos en producción.</li>
+                        <li>Validación de flujos extremo a extremo.</li>
+                        <li>Activación del modelo de gobierno.</li>
+                    </ul>
+                </div>
+
+                <div class="reveal-element card-alcance">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <h3>Capacitación</h3>
+                    <p>Transferencia planificada del conocimiento técnico adquirido hacia los equipos internos de FERRER durante las fases finales del proyecto.</p>
+                    <ul>
+                        <li>Sesiones guiadas de Handover.</li>
+                        <li>Soporte preventivo post Go-Live.</li>
+                        <li>Documentación de referencia técnica.</li>
+                    </ul>
+                </div>
+
+                <div class="reveal-element card-alcance">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h3>Gobierno de Datos</h3>
+                    <p>Establecimiento estricto de políticas operativas de control de tráfico, cuotas de consumo de recursos y capas de seguridad perimetral.</p>
+                    <ul>
+                        <li>Seguridad integrada con Anypoint.</li>
+                        <li>Políticas activas de Rate Limiting.</li>
+                        <li>Monitorización proactiva de logs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Equipo de Trabajo -->
+    <section id="equipo" class="section" aria-labelledby="equipoTitle">
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Especialistas</div>
+            <h2 id="equipoTitle">Estructura del <strong>equipo dedicado</strong></h2>
+            
+            <div class="team-layout">
+                <div class="reveal-element table-responsive">
+                    <table class="custom-table" summary="Perfiles profesionales asignados al proyecto por Devoteam">
+                        <thead>
+                            <tr>
+                                <th scope="col">Especialista</th>
+                                <th scope="col">Ecosistema Principal</th>
+                                <th scope="col">Asignación Semanal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="profile-name">Vanessa Perales</td>
+                                <td>Informatica &amp; Tableau</td>
+                                <td>Dirección de Alianzas y Calidad</td>
+                            </tr>
+                            <tr>
+                                <td class="profile-name">María García</td>
+                                <td>Salesforce &amp; MuleSoft</td>
+                                <td>Especialista de Soluciones Core</td>
+                            </tr>
+                            <tr>
+                                <td class="profile-name">Daniel Rondon</td>
+                                <td>Salesforce Ecosystem Champion</td>
+                                <td>Liderazgo Técnico y Arquitectura</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="reveal-element chart-container">
+                    <canvas id="teamChart" aria-label="Distribución proporcional de perfiles de integración en el proyecto" role="img"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Gantt Interactivo -->
+    <section id="gantt" class="section bg-light-alt" aria-labelledby="ganttTitle">
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Cronograma Integral</div>
+            <h2 id="ganttTitle">Planificación temporal y <strong>fases de ejecución</strong></h2>
+            
+            <p>Haga clic en cualquiera de las barras del cronograma para visualizar en tiempo real el desglose operativo detallado de cada fase de trabajo:</p>
+
+            <div class="reveal-element gantt-outer-container">
+                <div class="gantt-scrollable">
+                    <div class="gantt-wrapper">
+                        <!-- Timeline Month Labels -->
+                        <div class="gantt-timeline-header">
+                            <div>Workstream</div>
+                            <div class="month-label">Febrero</div>
+                            <div class="month-label">Marzo</div>
+                            <div class="month-label">Abril</div>
+                            <div class="month-label">Mayo</div>
+                        </div>
+                        
+                        <!-- Timeline Week Indicators -->
+                        <div class="gantt-sub-header">
+                            <div></div>
+                            <div>02</div><div>09</div><div>16</div><div>23</div>
+                            <div>02</div><div>09</div><div>16</div><div>23</div><div>30</div>
+                            <div>06</div><div>13</div><div>20</div><div>27</div>
+                            <div>04</div>
+                        </div>
+
+                        <!-- Gantt Rows generated statically for reliable visual structure -->
+                        <div class="gantt-row">
+                            <div class="gantt-label">Onboarding &amp; Plan</div>
+                            <div class="gantt-bar-cell">
+                                <div class="gantt-bar active" id="bar-0" style="grid-column: 1 / 5; background-color: var(--candy);" onclick="selectGanttTrack(0)">S1 - S4</div>
+                            </div>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div class="gantt-label">Arquitectura y Diseño</div>
+                            <div class="gantt-bar-cell">
+                                <div class="gantt-bar" id="bar-1" style="grid-column: 3 / 9; background-color: var(--lagoon);" onclick="selectGanttTrack(1)">S3 - S8</div>
+                            </div>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div class="gantt-label">Instalación RTF &amp; Soporte</div>
+                            <div class="gantt-bar-cell">
+                                <div class="gantt-bar" id="bar-2" style="grid-column: 3 / 14; background-color: var(--mint);" onclick="selectGanttTrack(2)">S3 - S13</div>
+                            </div>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div class="gantt-label">Implementación Caso Uso</div>
+                            <div class="gantt-bar-cell">
+                                <div class="gantt-bar" id="bar-3" style="grid-column: 2 / 14; background-color: var(--violet);" onclick="selectGanttTrack(3)">S2 - S13</div>
+                            </div>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div class="gantt-label">Puesta en Marcha &amp; Soporte</div>
+                            <div class="gantt-bar-cell">
+                                <div class="gantt-bar" id="bar-4" style="grid-column: 14 / 15; background-color: var(--red-poppy);" onclick="selectGanttTrack(4)">S14</div>
+                            </div>
+                        </div>
+
+                        <!-- Milestones Row -->
+                        <div class="gantt-milestones-row">
+                            <div class="gantt-label" style="font-size: 0.8rem; text-transform: uppercase; color: rgba(60,60,58,0.5);">Hitos Clave</div>
+                            <div class="gantt-bar-cell">
+                                <div class="milestone-node" style="grid-column: 1;">
+                                    <div class="milestone-diamond"></div>
+                                    <div class="milestone-tooltip">Kick Off Inicial (02/02)</div>
+                                </div>
+                                <div class="milestone-node" style="grid-column: 4;">
+                                    <div class="milestone-diamond"></div>
+                                    <div class="milestone-tooltip">Requerimientos Validados</div>
+                                </div>
+                                <div class="milestone-node" style="grid-column: 8;">
+                                    <div class="milestone-diamond"></div>
+                                    <div class="milestone-tooltip">Instalación y Guía RTF</div>
+                                </div>
+                                <div class="milestone-node" style="grid-column: 14;">
+                                    <div class="milestone-diamond" style="background-color: var(--red-poppy);"></div>
+                                    <div class="milestone-tooltip">Despliegue Exitoso Go-Live</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Detail Display Panel -->
+                <div class="gantt-detail-panel" id="ganttDetailPanel">
+                    <h4 id="detailTitle">Cargando detalles...</h4>
+                    <p id="detailDesc">Seleccione un bloque de trabajo para visualizar información del segmento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Discovery Sessions -->
+    <section id="discovery" class="section" aria-labelledby="discoveryTitle">
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Fase Consultiva</div>
+            <h2 id="discoveryTitle">Calendario de <strong>talleres de descubrimiento</strong></h2>
+            
+            <div class="discovery-grid">
+                <div class="reveal-element discovery-card">
+                    <div class="discovery-header-info">
+                        <h3>Contexto de Negocio</h3>
+                        <div class="discovery-meta">
+                            <span class="tag-ref">TD01</span>
+                            <span class="tag-duration">1 Hora</span>
+                        </div>
+                    </div>
+                    <p>Revisión estratégica de la visión de la plataforma, definición precisa de metas corporativas, desafíos detectados en la entrega de capacidades y lecciones aprendidas del ecosistema anterior.</p>
+                    <div class="discovery-attendees"><strong>Participantes Ferrer:</strong> Sponsor del proyecto, Líder de proyecto interno.</div>
+                </div>
+
+                <div class="reveal-element discovery-card">
+                    <div class="discovery-header-info">
+                        <h3>Arquitectura Tecnológica</h3>
+                        <div class="discovery-meta">
+                            <span class="tag-ref">TD02</span>
+                            <span class="tag-duration">2h + Extra</span>
+                        </div>
+                    </div>
+                    <p>Definición del Plano de Control y Plano de Ejecución (Runtime), análisis riguroso de residencia de datos, direccionamiento de redes IP, topologías de Alta Disponibilidad (HA) y Recuperación ante Desastres (DR).</p>
+                    <div class="discovery-attendees"><strong>Participantes Ferrer:</strong> Arquitecto de Integración, Especialistas de Infraestructura, Redes y Seguridad.</div>
+                </div>
+
+                <div class="reveal-element discovery-card">
+                    <div class="discovery-header-info">
+                        <h3>Arquitectura de Seguridad</h3>
+                        <div class="discovery-meta">
+                            <span class="tag-ref">TD03</span>
+                            <span class="tag-duration">1 Hora</span>
+                        </div>
+                    </div>
+                    <p>Configuración del modelo multi-tenancy mediante Business Groups, esquemas centralizados de autenticación/autorización, aplicación nativa de políticas de seguridad perimetral contra ciberamenazas.</p>
+                    <div class="discovery-attendees"><strong>Participantes Ferrer:</strong> Arquitecto de Integración, Especialistas de Redes e Infraestructura.</div>
+                </div>
+
+                <div class="reveal-element discovery-card">
+                    <div class="discovery-header-info">
+                        <h3>Application Architecture</h3>
+                        <div class="discovery-meta">
+                            <span class="tag-ref">TD04</span>
+                            <span class="tag-duration">2 Horas</span>
+                        </div>
+                    </div>
+                    <p>Estandarización de modelos de datos compartidos, políticas estrictas de control de versiones de código, nomenclaturas unificadas de componentes y estructuración de servicios comunes como Error Handling y Logging.</p>
+                    <div class="discovery-attendees"><strong>Participantes Ferrer:</strong> Arquitecto de Integración, Desarrolladores core de APIs de negocio.</div>
+                </div>
+
+                <div class="reveal-element discovery-card">
+                    <div class="discovery-header-info">
+                        <h3>Ciclo de Vida de Desarrollo (CI/CD)</h3>
+                        <div class="discovery-meta">
+                            <span class="tag-ref">TD05</span>
+                            <span class="tag-duration">90 Mins</span>
+                        </div>
+                    </div>
+                    <p>Automatización de la integración y entrega continua (CI/CD) utilizando fragmentos RAML reutilizables, plantillas de diseño corporativas homologadas por MuleSoft y estrategias de Testing automatizado.</p>
+                    <div class="discovery-attendees"><strong>Participantes Ferrer:</strong> Enterprise Integration Architect, Desarrolladores, Líder de Pruebas (QA).</div>
+                </div>
+
+                <div class="reveal-element discovery-card">
+                    <div class="discovery-header-info">
+                        <h3>Operaciones y Observabilidad</h3>
+                        <div class="discovery-meta">
+                            <span class="tag-ref">TD06</span>
+                            <span class="tag-duration">1 Hora</span>
+                        </div>
+                    </div>
+                    <p>Alineación integral de herramientas de visualización táctica como Anypoint Visualizer, alertas inteligentes de umbrales operativos, centralización agregada de logs de tráfico y monitorización avanzada de endpoints.</p>
+                    <div class="discovery-attendees"><strong>Participantes Ferrer:</strong> Arquitecto de Integración, Especialistas del Equipo de Operaciones de IT.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Modelo Comercial -->
+    <section id="comercial" class="section bg-dark-section" aria-labelledby="comercialTitle">
+        <div class="hero-bg-blobs">
+            <div class="blob" style="width: 400px; height: 400px; background: var(--red-poppy); bottom: -10%; right: 10%; opacity: 0.1;"></div>
+        </div>
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Valor Económico</div>
+            <h2 id="comercialTitle">Inversión y <strong>modelo de costes estructurado</strong></h2>
+            
+            <div class="comercial-layout">
+                <div class="reveal-element card-main-pricing">
+                    <div>
+                        <span class="eyebrow" style="color: var(--poppy-light);"><span class="dot" style="background-color: var(--poppy-light);"></span>Presupuesto Cerrado Llave en Mano</span>
+                        <div class="price-huge">55.737,50 <span>€</span></div>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">
+                            Suma integrada total correspondiente a la ejecución completa de las semanas de trabajo consultivo, diseño e implementación activa detalladas en el alcance técnico.
+                        </p>
+                    </div>
+                    <div style="margin-top: 2rem; font-size: 0.8rem; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
+                        * Impuestos vigentes no incluidos. Oferta válida y formalizable mediante contrato de compromiso mutuo.
+                    </div>
+                </div>
+                
+                <div class="side-cards-pricing">
+                    <div class="reveal-element card-sub-pricing">
+                        <div class="sub-price-title">Fase Consultiva &amp; Configuración Base (S1 - S6)</div>
+                        <div class="sub-price-value">19.200,00 €</div>
+                        <div class="sub-price-detail">
+                            Carga de trabajo compartida a tiempo parcial (50% FTE) enfocada en workshops, documentación de pre-requisitos de red y diseño base de la arquitectura.
+                        </div>
+                    </div>
+
+                    <div class="reveal-element card-sub-pricing">
+                        <div class="sub-price-title">Fase de Implementación de Flujos &amp; APIs (S7 - S13)</div>
+                        <div class="sub-price-value">36.537,50 €</div>
+                        <div class="sub-price-detail">
+                            Dedicación intensiva al 100% por parte del equipo técnico de desarrollo para asegurar la codificación, pruebas UAT y puesta en producción segura.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Por Qué Nosotros -->
+    <section class="section" style="background-color: var(--ink-2); color: var(--white);" aria-labelledby="whyUsTitle">
+        <div class="container">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Diferenciación</div>
+            <h2 id="whyUsTitle" style="color: var(--white);">Garantía de excelencia como <strong>Premier Partner</strong></h2>
+            
+            <div class="why-us-grid">
+                <div class="why-stats-column">
+                    <div class="reveal-element why-stat-item">
+                        <div class="huge-number">#1</div>
+                        <div class="stat-desc">Plataforma tecnológica de integración empresarial liderada a nivel global por MuleSoft.</div>
+                    </div>
+                    <div class="reveal-element why-stat-item">
+                        <div class="huge-number">Platinum</div>
+                        <div class="stat-desc">Nivel de partnership alcanzado con Informatica y alianzas globales consolidadas de Salesforce.</div>
+                    </div>
+                </div>
+                
+                <div class="why-cards-column">
+                    <div class="reveal-element glass-reference-card">
+                        <div class="glass-card-title">Consultoría Estratégica AI-driven</div>
+                        <div class="glass-card-text">
+                            No solo interconectamos sistemas aislados; preparamos la infraestructura base de datos de FERRER haciéndola totalmente compatible con ecosistemas avanzados de inteligencia artificial como Agentforce y Einstein de manera nativa.
+                        </div>
+                    </div>
+                    <div class="reveal-element glass-reference-card">
+                        <div class="glass-card-title">Metodología de Gobierno Total</div>
+                        <div class="glass-card-text">
+                            Aseguramos que sus equipos internos tomen el control absoluto de las arquitecturas desplegadas. Brindamos soporte, documentación de referencia clara y un acompañamiento continuo hasta el éxito del hito Go-Live.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Footer Section -->
+    <footer class="footer-section" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>devoteam</h3>
+                <div class="footer-tagline">AI-Driven Tech Consulting</div>
+                <div class="footer-meta-info">
+                    <strong>Código Propuesta:</strong> DEV-PROP-MULE-2026-FERRER<br>
+                    <strong>Fecha Emisión:</strong> 23 de Junio, 2026<br>
+                    <strong>Estatus Documento:</strong> Oferta Formal en Firme<br>
+                    <strong>Ubicación:</strong> Madrid, España
+                </div>
+            </div>
+            
+            <div class="footer-contacts">
+                <h4>Equipo de Cuentas y Soporte Técnico</h4>
+                <div class="contacts-flex">
+                    <div class="technical-contact-card">
+                        <div class="contact-avatar">VP</div>
+                        <div class="contact-info-block">
+                            <h5>Vanessa Perales</h5>
+                            <div class="contact-role">Informatica &amp; Tableau Partner Lead</div>
+                            <div class="contact-links-mono">
+                                <a href="mailto:vperales@devoteam.com" class="contact-link-item">&gt; vperales@devoteam.com</a>
+                                <a href="tel:+34910000001" class="contact-link-item">&gt; +34 91 000 0001</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="technical-contact-card">
+                        <div class="contact-avatar">MG</div>
+                        <div class="contact-info-block">
+                            <h5>María García</h5>
+                            <div class="contact-role">Salesforce &amp; MuleSoft Account Specialist</div>
+                            <div class="contact-links-mono">
+                                <a href="mailto:mgarcia@devoteam.com" class="contact-link-item">&gt; mgarcia@devoteam.com</a>
+                                <a href="tel:+34910000002" class="contact-link-item">&gt; +34 91 000 0002</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="technical-contact-card">
+                        <div class="contact-avatar">DR</div>
+                        <div class="contact-info-block">
+                            <h5>Daniel Rondon</h5>
+                            <div class="contact-role">Salesforce Ecosystem Champion / Solution Architect</div>
+                            <div class="contact-links-mono">
+                                <a href="mailto:drondon@devoteam.com" class="contact-link-item">&gt; drondon@devoteam.com</a>
+                                <a href="tel:+34910000003" class="contact-link-item">&gt; +34 91 000 0003</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-legal-notice">
+            PROPIEDAD CONFIDENCIAL DE DEVOTEAM. Este documento contiene información comercial y tecnológica de carácter altamente confidencial y propiedad exclusiva de Devoteam. Queda estrictamente prohibida la reproducción parcial, total, distribución, divulgación o transferencia de esta información fuera de la organización de FERRER sin el consentimiento previo, expreso y por escrito de un representante legal debidamente autorizado de Devoteam. Las especificaciones técnicas, asignaciones de horas y términos comerciales contenidos se fundamentan estrictamente en el estado actual de los datos compartidos a fecha de emisión de esta licitación.
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic Integration -->
+    <script>
+        // 1. Hero Title Word Reveal Typing Effect Alternative
+        const heroTitleText = "Implantación MuleSoft para FERRER";
+        const heroTitleContainer = document.getElementById('heroTitle');
+        
+        function renderHeroTitle() {
+            const words = heroTitleText.split(' ');
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.className = 'word-span';
+                // Highlight words meeting constraints
+                if(word.toLowerCase() === "mulesoft" || word.toLowerCase() === "ferrer") {
+                    span.innerHTML = `<strong>${word}</strong>&nbsp;`;
+                } else {
+                    span.innerText = word + ' ';
+                }
+                span.style.animationDelay = `${index * 120}ms`;
+                heroTitleContainer.appendChild(span);
+            });
+        }
+        renderHeroTitle();
+
+        // 2. Fixed Navbar Scrolled + Scroll Progress Logic
+        const navbar = document.getElementById('mainNavbar');
+        const scrollProgress = document.getElementById('scrollProgress');
+
+        window.addEventListener('scroll', () => {
+            // Navbar glass morph triggering
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll progress indicator calculation
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + '%';
+            
+            // Scrollspy invocation
+            scrollSpyLogic();
+        });
+
+        // 3. Mobile Navigation Hamburger Menu Logic
+        const burgerMenu = document.getElementById('burgerMenu');
+        const navLinksContainer = document.getElementById('navLinks');
+        const navLinksList = document.querySelectorAll('.nav-link');
+
+        burgerMenu.addEventListener('click', () => {
+            const isOpen = burgerMenu.classList.toggle('open');
+            navLinksContainer.classList.toggle('open');
+            burgerMenu.setAttribute('aria-expanded', isOpen);
+        });
+
+        navLinksList.forEach(link => {
+            link.addEventListener('click', () => {
+                burgerMenu.classList.remove('open');
+                navLinksContainer.classList.remove('open');
+                burgerMenu.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // 4. Scrollspy Implementation
+        const sections = document.querySelectorAll('section, footer');
+        function scrollSpyLogic() {
+            let currentSectionId = 'hero';
+            const scrollPosition = window.scrollY + 120;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                if (scrollPosition >= top && scrollPosition < top + height) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinksList.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // 5. Intersection Observer for Reveal Stagger Animations
+        const revealElements = document.querySelectorAll('.reveal-element');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Simulated subtle stagger based on target visibility
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                    
+                    // Trigger inner counters if found
+                    const counter = entry.target.querySelector('[data-count]');
+                    if (counter) animateCounter(counter);
+                    
+                    // Trigger counters on self if self has data-count
+                    if(entry.target.hasAttribute('data-count')) animateCounter(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach((el, index) => {
+            revealObserver.observe(el);
+        });
+
+        // 6. Animated Numerical Counters Function
+        function animateCounter(el) {
+            if (el.classList.contains('counted')) return;
+            el.classList.add('counted');
+
+            const target = parseFloat(el.getAttribute('data-count'));
+            const decimals = parseInt(el.getAttribute('data-decimals')) || 0;
+            const duration = 2000; // ms
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out quad formula
+                const easeProgress = progress * (2 - progress);
+                const currentValue = easeProgress * target;
+
+                if (decimals > 0) {
+                    // Support standard European dot/comma notation representation natively
+                    el.innerText = currentValue.toFixed(decimals).replace('.', ',');
+                } else {
+                    el.innerText = Math.floor(currentValue).toLocaleString('es-ES');
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    if (decimals > 0) {
+                        el.innerText = target.toFixed(decimals).replace('.', ',');
+                    } else {
+                        el.innerText = target.toLocaleString('es-ES');
+                    }
+                }
+            }
+            requestAnimationFrame(updateCounter);
+        }
+
+        // Immediate trigger for hero stats counters that are above the fold
+        document.querySelectorAll('#hero [data-count]').forEach(el => animateCounter(el));
+
+        // 7. Parallax Effect for Hero Layout Chips with Mouse Movement
+        const chipsContainer = document.getElementById('hero');
+        const parallaxChips = document.querySelectorAll('.parallax-chip');
+
+        if (window.innerWidth > 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            chipsContainer.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+                
+                parallaxChips.forEach(chip => {
+                    const speed = parseFloat(chip.getAttribute('data-speed')) || 1;
+                    chip.style.transform = `perspective(1000px) rotateY(${xAxis * speed}deg) rotateX(${-yAxis * speed}deg) translateZ(10px)`;
+                });
+            });
+            
+            chipsContainer.addEventListener('mouseleave', () => {
+                parallaxChips.forEach(chip => {
+                    chip.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0px)';
+                });
+            });
+        }
+
+        // 8. Gantt Interactivo Static Array Structure & Panel State Control
+        const ganttData = [
+            {
+                title: "Onboarding & Discovery Planning",
+                dates: "Semanas 1 - 4 (Febrero)",
+                desc: "Alineación inicial del equipo de Devoteam con FERRER. Configuración inicial de herramientas, recolección de documentación de sistemas e inicio coordinada de los talleres estratégicos core del negocio."
+            },
+            {
+                title: "Arquitectura y Diseño Detallado",
+                dates: "Semanas 3 - 8 (Febrero - Marzo)",
+                desc: "Construcción formal del Solution Architecture Document (SAD) detallado. Modelado minucioso de las capas de APIs del modelo de conectividad API-led e identificación rigurosa de dependencias As-Is."
+            },
+            {
+                title: "Instalación de Anypoint RTF & Soporte Técnico",
+                dates: "Semanas 3 - 13 (Febrero - Abril)",
+                desc: "Validación de pre-requisitos de red física corporativa, despliegue e instalación controlada de Runtime Fabric (RTF), configuración de entornos DEV/UAT/PROD y optimización de políticas de seguridad."
+            },
+            {
+                title: "Implementación del Caso de Uso Principal",
+                dates: "Semanas 2 - 13 (Febrero - Abril)",
+                desc: "Fase intensiva de codificación lógica, transformación avanzada de esquemas de datos DataWeave, despliegues continuos automatizados y validaciones de pruebas cruzadas extremo a extremo."
+            },
+            {
+                title: "Handover, Soporte Preventivo & Go Live",
+                dates: "Semana 14 (Mayo)",
+                desc: "Puesta en marcha productiva final del flujo integrado de datos, transferencia formal documentada del conocimiento técnico, sesiones guiadas y soporte proactivo preventivo de estabilización."
+            }
+        ];
+
+        const detailPanel = document.getElementById('ganttDetailPanel');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailDesc = document.getElementById('detailDesc');
+
+        function selectGanttTrack(index) {
+            // Remove active classes
+            document.querySelectorAll('.gantt-bar').forEach(bar => bar.classList.remove('active'));
+            
+            // Add active class to target
+            const targetBar = document.getElementById(`bar-${index}`);
+            if(targetBar) targetBar.classList.add('active');
+
+            // Apply smooth fade effect on data swap
+            detailPanel.style.opacity = 0;
+            setTimeout(() => {
+                detailTitle.innerHTML = `${ganttData[index].title} <span class="badge-date">${ganttData[index].dates}</span>`;
+                detailDesc.innerText = ganttData[index].desc;
+                detailPanel.style.opacity = 1;
+            }, 150);
+        }
+        
+        // Initialize detail panel with index 0
+        selectGanttTrack(0);
+
+        // 9. Chart.js Doughnut Initialization matching Brand Book Specs
+        const ctx = document.getElementById('teamChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['MuleSoft Architecture', 'Senior Consulting', 'Cloud Integration'],
+                datasets: [{
+                    data: [40, 35, 25],
+                    backgroundColor: [
+                        '#63238c', // Violet
+                        '#4a8cca', // Lagoon
+                        '#5ab891'  // Mint
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: 'Montserrat',
+                                size: 12,
+                                weight: 500
+                            },
+                            color: '#3c3c3a',
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.label}: ${context.raw}% del esfuerzo`;
+                            }
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+</html>
