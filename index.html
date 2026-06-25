@@ -746,7 +746,7 @@
         }
         .gantt-timeline-header {
             display: grid;
-            grid-template-columns: 220px repeat(14, 1fr);
+            grid-template-columns: 220px repeat(1, 1fr);
             border-bottom: 2px solid var(--light-grey);
             padding-bottom: 12px;
             margin-bottom: 16px;
@@ -1559,17 +1559,17 @@
                             <tr>
                                 <td class="profile-name">Vanessa Perales</td>
                                 <td>Informatica &amp; Tableau</td>
-                                <td>Dirección de Alianzas y Calidad</td>
+                                <td>Data Manager</td>
                             </tr>
                             <tr>
                                 <td class="profile-name">María García</td>
                                 <td>Salesforce &amp; MuleSoft</td>
-                                <td>Especialista de Soluciones Core</td>
+                                <td>Salesforce & MuleSoft Manager</td>
                             </tr>
                             <tr>
                                 <td class="profile-name">Daniel Rondon</td>
+                                <td>Ecosistema Salesforce</td>
                                 <td>Salesforce Ecosystem Champion</td>
-                                <td>Liderazgo Técnico y Arquitectura</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1596,20 +1596,17 @@
                         <!-- Timeline Month Labels -->
                         <div class="gantt-timeline-header">
                             <div>Workstream</div>
-                            <div class="month-label">Febrero</div>
-                            <div class="month-label">Marzo</div>
-                            <div class="month-label">Abril</div>
-                            <div class="month-label">Mayo</div>
+                            <div>Semanas</div>
                         </div>
                         
-                        <!-- Timeline Week Indicators -->
+                        <!-- Timeline Week Indicators
                         <div class="gantt-sub-header">
                             <div></div>
                             <div>02</div><div>09</div><div>16</div><div>23</div>
                             <div>02</div><div>09</div><div>16</div><div>23</div><div>30</div>
                             <div>06</div><div>13</div><div>20</div><div>27</div>
                             <div>04</div>
-                        </div>
+                        </div> -->
 
                         <!-- Gantt Rows generated statically for reliable visual structure -->
                         <div class="gantt-row">
@@ -1866,8 +1863,8 @@
                             <h5>Vanessa Perales</h5>
                             <div class="contact-role">Informatica &amp; Tableau Partner Lead</div>
                             <div class="contact-links-mono">
-                                <a href="mailto:vperales@devoteam.com" class="contact-link-item">&gt; vperales@devoteam.com</a>
-                                <a href="tel:+34910000001" class="contact-link-item">&gt; +34 91 000 0001</a>
+                                <a href="mailto:vperales@devoteam.com" class="contact-link-item">&gt; vanessa.perales.rando@devoteam.com</a>
+                                <a href="tel:+34910000001" class="contact-link-item">&gt; +34 671 679 714</a>
                             </div>
                         </div>
                     </div>
@@ -1878,8 +1875,8 @@
                             <h5>María García</h5>
                             <div class="contact-role">Salesforce &amp; MuleSoft Account Specialist</div>
                             <div class="contact-links-mono">
-                                <a href="mailto:mgarcia@devoteam.com" class="contact-link-item">&gt; mgarcia@devoteam.com</a>
-                                <a href="tel:+34910000002" class="contact-link-item">&gt; +34 91 000 0002</a>
+                                <a href="mailto:mgarcia@devoteam.com" class="contact-link-item">&gt; maria.garcia.garcia@devoteam.com</a>
+                                <a href="tel:+34910000002" class="contact-link-item">&gt; +34 691 082 183</a>
                             </div>
                         </div>
                     </div>
@@ -1890,8 +1887,8 @@
                             <h5>Daniel Rondon</h5>
                             <div class="contact-role">Salesforce Ecosystem Champion / Solution Architect</div>
                             <div class="contact-links-mono">
-                                <a href="mailto:drondon@devoteam.com" class="contact-link-item">&gt; drondon@devoteam.com</a>
-                                <a href="tel:+34910000003" class="contact-link-item">&gt; +34 91 000 0003</a>
+                                <a href="mailto:drondon@devoteam.com" class="contact-link-item">&gt; daniel.rondon@devoteam.com</a>
+                                <a href="tel:+34910000003" class="contact-link-item">&gt; +34 679 206 447</a>
                             </div>
                         </div>
                     </div>
@@ -2080,27 +2077,27 @@
         const ganttData = [
             {
                 title: "Onboarding & Discovery Planning",
-                dates: "Semanas 1 - 4 (Febrero)",
+                dates: "Semanas 1 - 4",
                 desc: "Alineación inicial del equipo de Devoteam con FERRER. Configuración inicial de herramientas, recolección de documentación de sistemas e inicio coordinada de los talleres estratégicos core del negocio."
             },
             {
                 title: "Arquitectura y Diseño Detallado",
-                dates: "Semanas 3 - 8 (Febrero - Marzo)",
+                dates: "Semanas 3 - 8",
                 desc: "Construcción formal del Solution Architecture Document (SAD) detallado. Modelado minucioso de las capas de APIs del modelo de conectividad API-led e identificación rigurosa de dependencias As-Is."
             },
             {
                 title: "Instalación de Anypoint RTF & Soporte Técnico",
-                dates: "Semanas 3 - 13 (Febrero - Abril)",
+                dates: "Semanas 3 - 13 ",
                 desc: "Validación de pre-requisitos de red física corporativa, despliegue e instalación controlada de Runtime Fabric (RTF), configuración de entornos DEV/UAT/PROD y optimización de políticas de seguridad."
             },
             {
                 title: "Implementación del Caso de Uso Principal",
-                dates: "Semanas 2 - 13 (Febrero - Abril)",
+                dates: "Semanas 2 - 13",
                 desc: "Fase intensiva de codificación lógica, transformación avanzada de esquemas de datos DataWeave, despliegues continuos automatizados y validaciones de pruebas cruzadas extremo a extremo."
             },
             {
                 title: "Handover, Soporte Preventivo & Go Live",
-                dates: "Semana 14 (Mayo)",
+                dates: "Semana 14",
                 desc: "Puesta en marcha productiva final del flujo integrado de datos, transferencia formal documentada del conocimiento técnico, sesiones guiadas y soporte proactivo preventivo de estabilización."
             }
         ];
